@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — RGB channels so Tailwind /opacity modifiers work.
+   Brand: Deep Navy #00006B   Accent: Eco Green #32CC32
+   ============================================================ */
+:root {
+  /* Brand — navy ramp */
+  --brand-50: 234 234 244;
+  --brand-100: 213 213 236;
+  --brand-200: 171 171 217;
+  --brand-400: 75 75 166;
+  --brand-600: 0 0 107;   /* #00006B */
+  --brand-700: 0 0 90;
+  --brand-900: 0 0 51;
+
+  /* Accent — eco green ramp */
+  --eco-100: 220 247 220;
+  --eco-300: 140 230 140;
+  --eco-500: 50 204 50;   /* #32CC32 */
+  --eco-600: 40 168 40;
+  --eco-700: 30 126 30;
+
+  /* Neutrals */
+  --ink: 11 11 20;
+  --ink-soft: 42 42 58;
+  --muted: 107 107 123;
+  --line: 230 230 239;
+  --line-strong: 210 210 223;
+  --surface: 247 248 251;
+  --surface-soft: 239 241 246;
+  --paper: 255 255 255;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+::selection {
+  background: rgb(var(--eco-500));
+  color: #fff;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-600;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-eco-500 after:transition-all hover:after:w-full;
+  }
+
+  /* gradient text helper */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 via-brand-400 to-eco-600 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* ============================================================
+   Dark immersive theme (hero + feature sections)
+   ============================================================ */
+.bg-immersive {
+  background:
+    radial-gradient(1100px 700px at 78% -10%, rgba(50, 204, 50, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 8% 20%, rgba(40, 60, 200, 0.28), transparent 60%),
+    linear-gradient(180deg, #050524 0%, #04042e 45%, #03031f 100%);
+}
+
+.bg-immersive-soft {
+  background:
+    radial-gradient(800px 500px at 90% 0%, rgba(50, 204, 50, 0.10), transparent 60%),
+    linear-gradient(180deg, #04042a 0%, #050527 100%);
+}
+
+.glass-dark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-dark:hover {
+  border-color: rgba(50, 204, 50, 0.45);
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(50, 204, 50, 0.25);
+}
+
+/* Subtle grid background utility */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 107, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 107, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
